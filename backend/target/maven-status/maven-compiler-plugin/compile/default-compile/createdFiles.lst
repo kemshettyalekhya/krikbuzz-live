@@ -1,0 +1,6 @@
+com\krikbuzz\controller\MatchController.class
+com\krikbuzz\entity\Match.class
+com\krikbuzz\BackendApplication.class
+com\krikbuzz\config\SecurityConfig.class
+com\krikbuzz\repository\MatchRepository.class
+com\krikbuzz\controller\HealthController.class

@@ -1,0 +1,1117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krikbuzz Live | Cricket Centre</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0b1220;
+            color: #f8fafc;
+        }
+
+        header {
+            padding: 20px 7%;
+            background: #111d30;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #26364d;
+        }
+
+        header h2 {
+            color: #39d98a;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .live {
+            color: #ff6464;
+            font-weight: bold;
+        }
+
+        main {
+            display: none;
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #1b2b42, #142238);
+            padding: 25px;
+            border: 1px solid #2b405b;
+            border-radius: 16px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+        }
+
+        .score {
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        .score h1 {
+            font-size: 48px;
+            margin: 18px 0;
+            color: #39d98a;
+        }
+
+        .teams {
+            color: #c4d0df;
+            font-size: 19px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        button {
+            background: #168c60;
+            color: white;
+            border: 1px solid #39d98a;
+            padding: 12px 18px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #116b4a;
+        }
+
+        .tabs button,
+        #feed button {
+            background: #293c55;
+            color: white;
+            border: 1px solid #3a506c;
+            padding: 12px 18px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .tabs button:hover,
+        #feed button:hover {
+            background: #168c60;
+            border-color: #39d98a;
+        }
+
+        input {
+            background: #101c2e;
+            color: white;
+            border: 1px solid #40536d;
+            padding: 12px;
+            border-radius: 8px;
+            max-width: 100%;
+            margin: 5px;
+        }
+
+        input:focus {
+            outline: 2px solid #39d98a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td, th {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #34445a;
+        }
+
+        th {
+            color: #39d98a;
+        }
+
+        .muted {
+            color: #a9b8ca;
+        }
+
+        footer {
+            display: none;
+            text-align: center;
+            padding: 25px;
+            color: #a9b8ca;
+            border-top: 1px solid #26364d;
+            margin-top: 40px;
+        }
+
+        /* LOGIN AND REGISTER */
+
+        #authSection {
+            max-width: 420px;
+            margin: 70px auto;
+            padding: 30px;
+            background: linear-gradient(145deg, #1b2b42, #142238);
+            border: 1px solid #2b405b;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        #authSection h2 {
+            color: #39d98a;
+        }
+
+        #authSection input {
+            width: 90%;
+            margin: 10px auto;
+            display: block;
+        }
+
+        #authSection button {
+            width: 90%;
+            margin: 12px auto;
+        }
+
+        #authSection a {
+            color: #39d98a;
+            text-decoration: none;
+        }
+
+        #authSection a:hover {
+            text-decoration: underline;
+        }
+
+        #authMessage {
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 16px 5%;
+            }
+
+            main {
+                margin: 20px auto;
+                padding: 0 12px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .score h1 {
+                font-size: 36px;
+            }
+
+            .tabs {
+                gap: 8px;
+            }
+
+            .tabs button {
+                flex: 1 1 42%;
+                padding: 11px 8px;
+            }
+
+            td, th {
+                padding: 9px 6px;
+                font-size: 13px;
+            }
+
+            #feed {
+                overflow-x: auto;
+            }
+
+            #authSection {
+                margin: 35px 15px;
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOGIN AND REGISTER SECTION -->
+
+    <section id="authSection">
+
+        <h2>🏏 Welcome to Krikbuzz</h2>
+        <p class="muted">Your Cricket Match Centre</p>
+
+        <div id="loginForm">
+
+            <h3>Login</h3>
+
+            <input
+                type="text"
+                id="authUsername"
+                placeholder="Enter username"
+            >
+
+            <input
+                type="password"
+                id="authPassword"
+                placeholder="Enter password"
+            >
+
+            <button onclick="loginUser()">Login</button>
+
+            <p>
+                New user?
+                <a href="#" onclick="showRegister(); return false;">
+                    Register
+                </a>
+            </p>
+
+        </div>
+
+        <div id="registerForm" style="display:none;">
+
+            <h3>Create Account</h3>
+
+            <input
+                type="text"
+                id="registerUsername"
+                placeholder="Choose username"
+            >
+
+            <input
+                type="password"
+                id="registerPassword"
+                placeholder="Choose password"
+            >
+
+            <button onclick="registerUser()">Register</button>
+
+            <p>
+                Already registered?
+                <a href="#" onclick="showLogin(); return false;">
+                    Login
+                </a>
+            </p>
+
+        </div>
+
+        <p id="authMessage" class="muted"></p>
+
+    </section>
+
+    <!-- HEADER -->
+
+    <header>
+        <h2>🏏 KRIKBUZZ LIVE</h2>
+        <span class="live">● LIVE MATCH</span>
+    </header>
+
+    <main>
+
+        <!-- LIVE SCORE -->
+
+        <section class="card score">
+
+            <p class="muted">LIVE CRICKET MATCH</p>
+
+            <div class="teams" id="teams">
+                India vs Australia
+            </div>
+
+            <h1 id="score">Loading...</h1>
+
+            <p id="overs">Overs: --</p>
+
+            <p id="status" class="live">LIVE</p>
+
+        </section>
+
+        <!-- MATCH CENTRE -->
+
+        <section class="card">
+
+            <h2>Match Centre</h2>
+
+            <div class="tabs">
+
+                <button onclick="loadScore()">Live Score</button>
+
+                <button onclick="loadBalls()">Ball-by-Ball</button>
+
+                <button onclick="loadPredictions()">Predictions</button>
+
+                <button onclick="loadLeaderboard()">Leaderboard</button>
+
+                <button onclick="loadChat()">Fan Chat</button>
+
+                <button onclick="loadAskMatch()">Ask the Match</button>
+
+            </div>
+
+            <p id="message" class="muted"></p>
+
+        </section>
+
+        <!-- RECENT UPDATES -->
+
+        <section class="card">
+
+            <h2 id="feedTitle">Recent Updates</h2>
+
+            <div id="feed" class="muted">
+                Loading match updates...
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Krikbuzz Live © 2026 | Your Cricket Match Centre
+    </footer>
+
+    <script>
+
+        const API = "/api";
+
+        // SHOW REGISTER FORM
+
+        function showRegister() {
+
+            document.getElementById("loginForm").style.display = "none";
+
+            document.getElementById("registerForm").style.display = "block";
+
+            document.getElementById("authMessage").textContent = "";
+
+        }
+
+        // SHOW LOGIN FORM
+
+        function showLogin() {
+
+            document.getElementById("registerForm").style.display = "none";
+
+            document.getElementById("loginForm").style.display = "block";
+
+            document.getElementById("authMessage").textContent = "";
+
+        }
+
+        // REGISTER USER
+
+        async function registerUser() {
+
+            const username =
+                document.getElementById("registerUsername").value.trim();
+
+            const password =
+                document.getElementById("registerPassword").value;
+
+            if (!username || !password) {
+
+                document.getElementById("authMessage").textContent =
+                    "Please enter username and password.";
+
+                return;
+            }
+
+            try {
+
+                const response = await fetch(API + "/auth/register", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+
+                });
+
+                const data = await response.json();
+
+                document.getElementById("authMessage").textContent =
+                    data.message || "Registration failed.";
+
+                if (data.message === "Registration successful") {
+
+                    showLogin();
+
+                    document.getElementById("authMessage").textContent =
+                        "Registration successful! Please log in.";
+
+                    document.getElementById("authUsername").value = username;
+
+                }
+
+            } catch (error) {
+
+                document.getElementById("authMessage").textContent =
+                    "Could not connect to server.";
+
+            }
+
+        }
+
+        // LOGIN USER
+
+        async function loginUser() {
+
+            const username =
+                document.getElementById("authUsername").value.trim();
+
+            const password =
+                document.getElementById("authPassword").value;
+
+            if (!username || !password) {
+
+                document.getElementById("authMessage").textContent =
+                    "Please enter username and password.";
+
+                return;
+            }
+
+            try {
+
+                const response = await fetch(API + "/auth/login", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+
+                });
+
+                const data = await response.json();
+
+                if (data.message === "Login successful") {
+
+                    document.getElementById("authSection").style.display =
+                        "none";
+
+                    document.querySelector("header").style.display =
+                        "flex";
+
+                    document.querySelector("main").style.display =
+                        "block";
+
+                    document.querySelector("footer").style.display =
+                        "block";
+
+                    showMessage("Welcome, " + username + "!");
+
+                    loadScore();
+                    loadBalls();
+
+                } else {
+
+                    document.getElementById("authMessage").textContent =
+                        data.message || "Invalid username or password.";
+
+                }
+
+            } catch (error) {
+
+                document.getElementById("authMessage").textContent =
+                    "Could not connect to server.";
+
+            }
+
+        }
+
+        // LIVE SCORE
+
+        async function loadScore() {
+
+            try {
+
+                const response = await fetch(API + "/matches/1/score");
+
+                if (!response.ok) {
+                    throw new Error("Score API unavailable");
+                }
+
+                const match = await response.json();
+
+                document.getElementById("teams").textContent =
+                    match.team1 + " vs " + match.team2;
+
+                document.getElementById("score").textContent =
+                    match.runs + "/" + match.wickets;
+
+                document.getElementById("overs").textContent =
+                    "Overs: " + match.overs;
+
+                document.getElementById("status").textContent =
+                    match.status;
+
+                document.getElementById("message").textContent =
+                    "Score updated successfully.";
+
+            } catch (error) {
+
+                document.getElementById("score").textContent =
+                    "Unavailable";
+
+                document.getElementById("message").textContent =
+                    error.message;
+
+            }
+
+        }
+
+        // BALL BY BALL - UPDATED
+
+        async function loadBalls() {
+
+            try {
+
+                const response = await fetch(API + "/balls/match/1");
+
+                if (!response.ok) {
+                    throw new Error("Ball feed unavailable");
+                }
+
+                const balls = await response.json();
+
+                document.getElementById("feedTitle").textContent =
+                    "Ball-by-Ball Feed";
+
+                if (balls.length === 0) {
+
+                    document.getElementById("feed").textContent =
+                        "No balls recorded yet.";
+
+                    return;
+                }
+
+                // Sort deliveries by database ID (oldest first)
+
+                balls.sort((a, b) => a.id - b.id);
+
+                document.getElementById("feed").innerHTML = `
+
+                    <table>
+
+                        <tr>
+                            <th>Over</th>
+                            <th>Batsman</th>
+                            <th>Bowler</th>
+                            <th>Runs</th>
+                        </tr>
+
+                        ${balls.map((ball, index) => {
+
+                            const over = Math.floor(index / 6);
+                            const ballInOver = (index % 6) + 1;
+
+                            return `
+                                <tr>
+                                    <td>${over}.${ballInOver}</td>
+                                    <td>${ball.batsman}</td>
+                                    <td>${ball.bowler}</td>
+                                    <td>${ball.runs}</td>
+                                </tr>
+                            `;
+
+                        }).join("")}
+
+                    </table>
+
+                `;
+
+            } catch (error) {
+
+                document.getElementById("feed").textContent =
+                    error.message;
+
+            }
+
+        }
+
+        // PREDICTIONS
+
+        async function loadPredictions() {
+
+            try {
+
+                const response = await fetch(
+                    API + "/predictions/match/1"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Predictions unavailable");
+                }
+
+                const predictions = await response.json();
+
+                document.getElementById("feedTitle").textContent =
+                    "Match Predictions";
+
+                document.getElementById("feed").innerHTML = `
+
+                    <h3>Submit Your Prediction</h3>
+
+                    <input id="username" placeholder="Your name">
+
+                    <input
+                        id="predictedRuns"
+                        type="number"
+                        min="0"
+                        placeholder="Predicted runs"
+                    >
+
+                    <input
+                        id="predictedWickets"
+                        type="number"
+                        min="0"
+                        max="10"
+                        placeholder="Predicted wickets"
+                    >
+
+                    <button onclick="submitPrediction()">
+                        Submit Prediction
+                    </button>
+
+                    <h3>Submitted Predictions</h3>
+
+                    ${predictions.map(p => `
+
+                        <p>
+                            ${p.username}:
+                            ${p.predictedRuns} runs /
+                            ${p.predictedWickets} wickets
+                        </p>
+
+                    `).join("") || "<p>No predictions yet.</p>"}
+
+                `;
+
+            } catch (error) {
+
+                document.getElementById("feed").textContent =
+                    "Could not load predictions: " + error.message;
+
+            }
+
+        }
+
+        // SUBMIT PREDICTION
+
+        async function submitPrediction() {
+
+            const username =
+                document.getElementById("username").value.trim();
+
+            const predictedRuns =
+                document.getElementById("predictedRuns").value;
+
+            const predictedWickets =
+                document.getElementById("predictedWickets").value;
+
+            if (
+                !username ||
+                predictedRuns === "" ||
+                predictedWickets === ""
+            ) {
+
+                alert("Please fill in all prediction fields.");
+
+                return;
+            }
+
+            const prediction = {
+
+                matchId: 1,
+
+                username: username,
+
+                predictedRuns: Number(predictedRuns),
+
+                predictedWickets: Number(predictedWickets)
+
+            };
+
+            try {
+
+                const response = await fetch(API + "/predictions", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(prediction)
+
+                });
+
+                if (response.ok) {
+
+                    alert("Prediction submitted!");
+
+                    loadPredictions();
+
+                } else {
+
+                    alert("Could not submit prediction.");
+
+                }
+
+            } catch (error) {
+
+                alert("Prediction submission failed.");
+
+            }
+
+        }
+
+        // LEADERBOARD
+
+        async function loadLeaderboard() {
+
+            try {
+
+                const response = await fetch(API + "/leaderboard");
+
+                if (!response.ok) {
+                    throw new Error("Leaderboard API unavailable");
+                }
+
+                const users = await response.json();
+
+                document.getElementById("feedTitle").textContent =
+                    "Leaderboard";
+
+                document.getElementById("feed").innerHTML = `
+
+                    <h3>🏆 Prediction Leaderboard</h3>
+
+                    <table>
+
+                        <tr>
+                            <th>Rank</th>
+                            <th>Username</th>
+                            <th>Predicted Runs</th>
+                            <th>Predicted Wickets</th>
+                            <th>Points</th>
+                        </tr>
+
+                        ${users.map(user => `
+
+                            <tr>
+                                <td>${user.rank}</td>
+                                <td>${user.username}</td>
+                                <td>${user.predictedRuns}</td>
+                                <td>${user.predictedWickets}</td>
+                                <td><b>${user.points}</b></td>
+                            </tr>
+
+                        `).join("")}
+
+                    </table>
+
+                    ${users.length === 0
+                        ? "<p>No predictions yet.</p>"
+                        : ""}
+
+                `;
+
+            } catch (error) {
+
+                document.getElementById("feed").textContent =
+                    "Could not load leaderboard: " + error.message;
+
+            }
+
+        }
+
+        // FAN CHAT
+
+        async function loadChat() {
+
+            try {
+
+                const response = await fetch(API + "/chat");
+
+                if (!response.ok) {
+                    throw new Error("Chat unavailable");
+                }
+
+                const messages = await response.json();
+
+                document.getElementById("feedTitle").textContent =
+                    "Fan Chat";
+
+                document.getElementById("feed").innerHTML = `
+
+                    <h3>Fan Chat</h3>
+
+                    <input
+                        id="chatUsername"
+                        placeholder="Enter username"
+                    >
+
+                    <input
+                        id="chatMessage"
+                        placeholder="Type your message"
+                    >
+
+                    <button onclick="sendChatMessage()">Send</button>
+
+                    <div id="chatMessages">
+
+                        ${messages.map(msg => `
+
+                            <p>
+                                <b>${msg.username}:</b>
+                                ${msg.message}
+                            </p>
+
+                        `).join("")}
+
+                    </div>
+
+                `;
+
+            } catch (error) {
+
+                document.getElementById("feed").textContent =
+                    "Could not load fan chat: " + error.message;
+
+            }
+
+        }
+
+        // SEND CHAT MESSAGE
+
+        async function sendChatMessage() {
+
+            const username =
+                document.getElementById("chatUsername").value.trim();
+
+            const message =
+                document.getElementById("chatMessage").value.trim();
+
+            if (!username || !message) {
+
+                alert("Please enter username and message.");
+
+                return;
+            }
+
+            try {
+
+                const response = await fetch(API + "/chat", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        username: username,
+                        message: message
+                    })
+
+                });
+
+                if (!response.ok) {
+                    throw new Error("Message could not be sent");
+                }
+
+                loadChat();
+
+            } catch (error) {
+
+                alert(error.message);
+
+            }
+
+        }
+
+        // ASK THE MATCH
+
+        function loadAskMatch() {
+
+            document.getElementById("feedTitle").textContent =
+                "Ask the Match";
+
+            document.getElementById("feed").innerHTML = `
+
+                <h3>Ask the Match</h3>
+
+                <input
+                    type="text"
+                    id="askQuestion"
+                    placeholder="Ask anything about the match..."
+                >
+
+                <button onclick="submitQuestion()">Ask</button>
+
+                <div id="askAnswer"></div>
+
+            `;
+
+        }
+
+        // SUBMIT QUESTION
+
+        async function submitQuestion() {
+
+            const question =
+                document.getElementById("askQuestion").value.trim();
+
+            if (!question) {
+
+                alert("Please enter a question.");
+
+                return;
+            }
+
+            try {
+
+                const response = await fetch(API + "/ask", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        question: question
+                    })
+
+                });
+
+                if (!response.ok) {
+                    throw new Error("Could not get an answer");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("askAnswer").textContent =
+                    "Answer: " + data.answer;
+
+            } catch (error) {
+
+                document.getElementById("askAnswer").textContent =
+                    "Could not get an answer. Please try again.";
+
+            }
+
+        }
+
+        // DISPLAY STATUS MESSAGE
+
+        function showMessage(message) {
+
+            document.getElementById("message").textContent = message;
+
+        }
+
+        // WEBSOCKET LIVE UPDATES
+
+        let socket;
+
+        function connectWebSocket() {
+
+            const protocol =
+                window.location.protocol === "https:"
+                    ? "wss://"
+                    : "ws://";
+
+            socket = new WebSocket(
+                protocol + window.location.host + "/live-updates"
+            );
+
+            socket.onopen = function () {
+
+                console.log("WebSocket connected!");
+
+            };
+
+            socket.onmessage = function (event) {
+
+                const data = JSON.parse(event.data);
+
+                if (data.type === "BALL_UPDATE") {
+
+                    console.log("New ball received:", data);
+
+                    loadScore();
+
+                    if (
+                        document.getElementById("authSection").style.display
+                        === "none"
+                    ) {
+
+                        showMessage(
+                            "New ball: " + data.over + "." +
+                            data.ball + " | Runs: " + data.runs
+                        );
+
+                    }
+
+                }
+
+            };
+
+            socket.onclose = function () {
+
+                console.log("WebSocket disconnected. Reconnecting...");
+
+                setTimeout(connectWebSocket, 3000);
+
+            };
+
+            socket.onerror = function (error) {
+
+                console.log("WebSocket connection error:", error);
+
+            };
+
+        }
+
+        // INITIAL CONNECTION
+
+        connectWebSocket();
+
+        // REFRESH SCORE EVERY 3 SECONDS
+
+        setInterval(function () {
+
+            if (
+                document.getElementById("authSection").style.display
+                === "none"
+            ) {
+
+                loadScore();
+
+            }
+
+        }, 3000);
+
+    </script>
+
+</body>
+</html>
